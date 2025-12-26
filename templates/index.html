@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Health Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
+    <!-- Note: FontAwesome kit might need a real kit code, using simple unicode or svg if needed, but linking for general structure -->
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="heart-icon">❤️</div>
+            <h1>Heart Disease Predictor</h1>
+            <p>Enter your medical details below to assess your heart health risk.</p>
+        </header>
+
+        <main>
+            <form id="prediction-form" onsubmit="predict(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" required min="1" max="120" placeholder="e.g. 50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cp" title="Chest Pain Type">Chest Pain Type</label>
+                        <select id="cp" name="cp" required>
+                            <option value="0">Typical Angina</option>
+                            <option value="1">Atypical Angina</option>
+                            <option value="2">Non-anginal Pain</option>
+                            <option value="3">Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trestbps" title="Resting Blood Pressure (mm Hg)">Resting BP (mm Hg)</label>
+                        <input type="number" id="trestbps" name="trestbps" required min="50" max="250" placeholder="e.g. 120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chol" title="Serum Cholestoral (mg/dl)">Cholesterol (mg/dl)</label>
+                        <input type="number" id="chol" name="chol" required min="100" max="600" placeholder="e.g. 200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fbs" title="Fasting Blood Sugar > 120 mg/dl">Fasting Blood Sugar > 120?</label>
+                        <select id="fbs" name="fbs" required>
+                            <option value="0">False</option>
+                            <option value="1">True</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restecg">Resting ECG</label>
+                        <select id="restecg" name="restecg" required>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T Wave Abnormality</option>
+                            <option value="2">Left Ventricular Hypertrophy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thalach" title="Maximum Heart Rate Achieved">Max Heart Rate</label>
+                        <input type="number" id="thalach" name="thalach" required min="50" max="250" placeholder="e.g. 150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exang">Exercise Induced Angina</label>
+                        <select id="exang" name="exang" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="oldpeak" title="ST depression induced by exercise">Oldpeak</label>
+                        <input type="number" step="0.1" id="oldpeak" name="oldpeak" required min="0" max="10" placeholder="e.g. 1.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slope">Slope of Peak Exercise ST</label>
+                        <select id="slope" name="slope" required>
+                            <option value="0">Upsloping</option>
+                            <option value="1">Flat</option>
+                            <option value="2">Downsloping</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ca">Major Vessels Colored (0-3)</label>
+                        <select id="ca" name="ca" required>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thal">Thalassemia</label>
+                        <select id="thal" name="thal" required>
+                            <option value="1">Normal</option>
+                            <option value="2">Fixed Defect</option>
+                            <option value="3">Reversable Defect</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="predict-btn">Analyze Risk</button>
+            </form>
+
+            <div id="result-container" class="hidden">
+                <div id="loading" class="hidden"><div class="spinner"></div> Analyzing...</div>
+                <div id="result-content" class="hidden">
+                    <div id="result-icon"></div>
+                    <h2 id="result-title"></h2>
+                    <p id="result-message"></p>
+                    <button onclick="resetForm()" class="reset-btn">Check Another Patient</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Note: This is a prediction model and not a substitute for professional medical diagnosis.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
